@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI-Powered Daily Time Tracker</title>
+<script src="index.js"></script>
+<link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">T</div>
+      <div>
+        <h1>TimeTrack AI</h1>
+        <div class="tiny">Log minutes. Visualize your 24 hours.</div>
+      </div>
+    </div>
+    <div class="auth" id="auth-area">
+      <!-- Auth UI replaced by JS -->
+      <button id="btn-login">Login / Signup</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Left: Controls & Dashboard -->
+    <div class="card" id="main-left">
+      <div class="section-title">
+        <div>
+          <div class="muted">Pick a date</div>
+          <div style="display:flex;gap:10px;margin-top:6px;align-items:center">
+            <input type="date" id="date-picker" />
+            <div class="tiny muted" id="selected-date-label"></div>
+          </div>
+        </div>
+        <div class="tiny muted" id="user-email-label"></div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1">
+          <label>Activity name</label>
+          <input type="text" id="activity-name" placeholder="e.g., Reading, Coding, Sleep" />
+        </div>
+        <div style="width:140px">
+          <label>Category</label>
+          <select id="activity-category">
+            <option value="Work">Work</option>
+            <option value="Study">Study</option>
+            <option value="Sleep">Sleep</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Exercise">Exercise</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div style="width:120px">
+          <label>Duration (min)</label>
+          <input type="number" id="activity-duration" min="1" placeholder="Minutes" />
+        </div>
+        <div style="align-self:end">
+          <button id="add-activity">Add</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between">
+        <div class="muted">Activities for <span id="day-display">—</span></div>
+        <div class="muted">Remaining: <span id="remaining-mins" class="remaining">1440</span> min</div>
+      </div>
+
+      <div class="activities card" id="activities-list" style="margin-top:10px;max-height:360px;overflow:auto">
+        <!-- activity rows go here -->
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+        <button id="clear-day" class="secondary">Clear all for date</button>
+        <button id="analyze-btn" class="analyze disabled">Analyse (available when total = 1440)</button>
+      </div>
+
+      <div class="footer">
+        Tip: total per day cannot exceed 1440 minutes (24 hours).
+      </div>
+    </div>
+
+    <!-- Right: Dashboard -->
+    <div class="card" id="right-panel">
+      <div class="section-title">
+        <div><strong>Analytics</strong><div class="tiny muted">Date-based insights</div></div>
+        <div class="tiny muted" id="summary-totals">Total: 0m • 0 activities</div>
+      </div>
+
+      <div id="dashboard-area">
+        <div class="no-data" id="no-data-view">
+          <div style="font-size:48px">🗓️</div>
+          <div style="font-weight:700">No data available</div>
+          <div class="muted">Start logging your day to see a beautiful analytics summary.</div>
+          <div style="margin-top:8px"><button class="cta" id="cta-add">Start logging your day now</button></div>
+        </div>
+
+        <div id="dashboard" style="display:none">
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div>
+              <div class="muted">Summary</div>
+              <div style="font-weight:800" id="sum-hours">0h 0m</div>
+            </div>
+            <div style="text-align:right">
+              <div class="tiny muted">By category</div>
+              <div id="category-list" style="font-weight:700"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-charts">
+            <div class="chart card">
+              <div class="muted small">Time per Category</div>
+              <canvas id="pie-chart"></canvas>
+            </div>
+            <div class="chart card">
+              <div class="muted small">Activity Durations</div>
+              <canvas id="bar-chart"></canvas>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="muted small">Timeline</div>
+            <div id="timeline" style="margin-top:8px;display:flex;flex-direction:column;gap:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast" style="display:none" class="toast"></div>
+
+
+</body>
+</html>
+
